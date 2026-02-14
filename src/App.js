@@ -1,24 +1,20 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import ContactForm from './componentes/contatoForm';
+import ContactList from './componentes/contatoLista';
+import { Container, Title } from './styles';
 
 function App() {
+  const [editingContact, setEditingContact] = useState(null);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Container>
+      <Title>Lista de Contatos</Title>
+      <ContactForm
+        contactToEdit={editingContact}
+        clearEdit={() => setEditingContact(null)}
+      />
+      <ContactList setEdit={setEditingContact} />
+    </Container>
   );
 }
 
